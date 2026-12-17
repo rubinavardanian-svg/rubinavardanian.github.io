@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+[17.12.2026 15:08] rubi: <!DOCTYPE html>
 
 <html lang=«en»>
 
@@ -6,7 +6,7 @@
 
 <meta charset=«UTF-8»>
 
-<meta name=«viewport» content=«width=device-width, initial-scale=1.0»>
+<meta name=«viewport» content=«width=device-width, initial-scale=1»>
 
 <title>Rubina Vardanian — Portfolio</title>
 
@@ -16,37 +16,43 @@
 
 body{margin:0;background:#e9e7e1;color:#252521;font-family:Georgia,serif}
 
-header{padding:22px 6%;display:flex;justify-content:space-between;border-bottom:1px solid #aaa;font:11px Arial;letter-spacing:2px}
+header{padding:22px 6%;display:flex;justify-content:space-between;border-bottom:1px solid #aaa;font:10px Arial;letter-spacing:2px}
 
 main{max-width:1100px;margin:45px auto;padding:0 20px}
 
 .top{text-align:center;font:10px Arial;letter-spacing:3px;margin-bottom:20px}
 
-.book{display:grid;grid-template-columns:1fr 1fr;background:#f8f7f2;box-shadow:0 12px 40px #0002}
+.book{background:#f8f7f2;box-shadow:0 12px 40px #0002;position:relative;overflow:hidden}
 
-.page{min-height:570px;padding:45px;position:relative}
+.spread{display:none;grid-template-columns:1fr 1fr;min-height:570px}
+
+.spread.active{display:grid;animation:turn .55s ease}
+
+@keyframes turn{from{opacity:.35;transform:perspective(1000px) rotateY(-5deg)}to{opacity:1;transform:perspective(1000px) rotateY(0)}}
+
+.page{padding:45px;position:relative;min-height:570px}
 
 .page+ .page{border-left:1px solid #ddd}
 
 .number{position:absolute;bottom:20px;font:10px Arial;color:#777}
 
+.eyebrow{font:10px Arial;letter-spacing:2px;text-transform:uppercase}
+
 h1{font-size:clamp(38px,6vw,72px);font-weight:normal;line-height:.95;margin:80px 0 25px}
 
-h2{font-size:32px;font-weight:normal}
+h2{font-size:34px;font-weight:normal;line-height:1.1}
 
 p{font-size:16px;line-height:1.7}
 
-.eyebrow{font:10px Arial;letter-spacing:2px;text-transform:uppercase}
+.coverline{font-size:12px;letter-spacing:2px}
 
-.coverline{font-size:13px;letter-spacing:2px}
-
-.quote{font-size:27px;line-height:1.3;margin-top:70px}
+.quote{font-size:27px;line-height:1.3;margin-top:55px}
 
 .controls{display:flex;justify-content:center;align-items:center;gap:25px;margin:25px}
 
-button{background:#252521;color:white;border:0;padding:12px 22px;cursor:pointer;font:11px Arial;letter-spacing:1px}
+button{background:#252521;color:white;border:0;padding:13px 22px;cursor:pointer;font:10px Arial;letter-spacing:1px}
 
-button:disabled{opacity:.3}
+button:disabled{opacity:.3;cursor:default}
 
 #counter{font:11px Arial;letter-spacing:2px}
 
@@ -56,13 +62,17 @@ footer{text-align:center;padding:35px;font:10px Arial;letter-spacing:2px}
 
 main{margin:20px auto}
 
-.book{grid-template-columns:1fr}
+.spread{grid-template-columns:1fr}
 
-.page{min-height:470px;padding:30px}
+.page{min-height:440px;padding:30px}
 
 .page+ .page{border-left:0;border-top:1px solid #ddd}
 
-h1{margin-top:65px}
+h1{margin-top:60px}
+
+.controls{gap:12px}
+
+button{padding:12px 14px}
 
 }
 
@@ -79,6 +89,8 @@ h1{margin-top:65px}
 <div class=«top»>A COLLECTION OF WORDS & IDEAS</div>
 
 <div class=«book» id=«book»>
+
+<div class=«spread active»>
 
 <section class=«page»>
 
@@ -104,7 +116,7 @@ h1{margin-top:65px}
 
 <p>This portfolio brings together my writing, editorial exercises and creative ideas.</p>
 
-<div class=«quote»>“I believe every idea deserves a thoughtful point of view.”</div>
+<div class=«quote»>“Every idea deserves a thoughtful point of view.”</div>
 
 <div class=«number»>02</div>
 
@@ -112,11 +124,140 @@ h1{margin-top:65px}
 
 </div>
 
+<div class=«spread»>
+
+<section class=«page»>
+
+<div class=«eyebrow»>02 — Writing</div>
+
+<h2>Words that make you look twice.</h2>
+
+<p>Writing is a way to explore culture, people, trends and the ideas shaping the world around us.</p>
+
+<p>Selected writing projects and original articles will appear here.</p>
+
+<div class=«number»>03</div>
+
+</section>
+
+<section class=«page»>
+
+<div class=«eyebrow»>Selected topics</div>
+
+<h2>Culture, beyond the headlines.</h2>
+
+<p>01 — The reality TV era of the 2000s</p>
+
+<p>02 — How beauty brands build visual worlds</p>
+
+<p>03 — Pop culture and the art of reinvention</p>
+
+<p class=«coverline»>INDEPENDENT EDITORIAL PROJECTS</p>
+
+<div class=«number»>04</div>
+
+</section>
+
+</div>
+
+<div class=«spread»>
+
+<section class=«page»>
+
+<div class=«eyebrow»>03 — Editing</div>
+
+<h2>Clarity is an art.</h2>
+
+<p>Editing exercises focused on structure, tone, rhythm and making every sentence work harder.</p>
+
+<p>Before-and-after examples will be added here.</p>
+
+<div class=«number»>05</div>
+
+</section>
+
+<section class=«page»>
+
+<div class=«eyebrow»>My approach</div>
+[17.12.2026 15:08] rubi: <div class=«quote»>A good text doesn’t just say something. It knows exactly how to say it.</div>
+
+<p>Editorial thinking, attention to detail and a strong sense of voice.</p>
+
+<div class=«number»>06</div>
+
+</section>
+
+</div>
+
+<div class=«spread»>
+
+<section class=«page»>
+
+<div class=«eyebrow»>04 — Creative projects</div>
+
+<h2>Ideas in progress.</h2>
+
+<p>Creative concepts, visual research, brand storytelling and independent projects.</p>
+
+<p>This section is a space for experiments and new directions.</p>
+
+<div class=«number»>07</div>
+
+</section>
+
+<section class=«page»>
+
+<div class=«eyebrow»>A world of references</div>
+
+<h2>Fashion. Beauty. Identity.</h2>
+
+<p>Exploring how images, words and cultural references come together to create a distinctive point of view.</p>
+
+<div class=«number»>08</div>
+
+</section>
+
+</div>
+
+<div class=«spread»>
+
+<section class=«page»>
+
+<div class=«eyebrow»>05 — Contact</div>
+
+<h2>Let’s start a conversation.</h2>
+
+<p>Open to writing, editing and creative collaborations.</p>
+
+<p>Email: your-email@example.com</p>
+
+<p>Instagram: @yourusername</p>
+
+<div class=«number»>09</div>
+
+</section>
+
+<section class=«page»>
+
+<div class=«eyebrow»>Thank you for reading</div>
+
+<h1>THE END<br>IS A BEGINNING.</h1>
+
+<p>Rubina Vardanian</p>
+
+<div class=«number»>10</div>
+
+</section>
+
+</div>
+
+</div>
+
 <div class=«controls»>
 
 <button id=«prev» onclick=«change(-1)» disabled>← PREVIOUS</button>
 
-<span id=«counter»>01 / 02</span>
+<span id=«counter»>01–02 / 10</span>
 
 <button id=«next» onclick=«change(1)»>NEXT →</button>
 
@@ -128,23 +269,63 @@ h1{margin-top:65px}
 
 <script>
 
-let page=0;
+let current=0;
+
+const spreads=document.querySelectorAll(‘.spread’);
+
+const prev=document.getElementById(‘prev’);
+
+const next=document.getElementById(‘next’);
+
+const counter=document.getElementById(‘counter’);
+
+function update(){
+
+spreads.forEach((spread,i)=>{
+
+spread.classList.toggle(‘active’,i===current);
+
+});
+
+prev.disabled=current===0;
+
+next.disabled=current===spreads.length-1;
+
+const first=current*2+1;
+
+const last=first+1;
+
+counter.textContent=
+
+String(first).padStart(2,’0’)+’–‘+
+
+String(last).padStart(2,’0’)+’ / 10’;
+
+}
 
 function change(direction){
 
-page=Math.max(0,Math.min(1,page+direction));
+current=Math.max(0,Math.min(spreads.length-1,current+direction));
 
-document.getElementById(‘book’).children[0].style.display=page===0?’block’:’none’;
-
-document.getElementById(‘book’).children[1].style.display=page===0?’block’:’none’;
-
-document.getElementById(‘counter’).textContent=page===0?’01 / 02’:’02 / 02’;
-
-document.getElementById(‘prev’).disabled=page===0;
-
-document.getElementById(‘next’).disabled=page===1;
+update();
 
 }
+
+let touchStart=0;
+
+document.getElementById(‘book’).addEventListener(‘touchstart’,e=>{
+
+touchStart=e.changedTouches[0].screenX;
+
+},{passive:true});
+
+document.getElementById(‘book’).addEventListener(‘touchend’,e=>{
+
+const distance=e.changedTouches[0].screenX-touchStart;
+
+if(Math.abs(distance)>50) change(distance<0?1:-1);
+
+},{passive:true});
 
 </script>
 
