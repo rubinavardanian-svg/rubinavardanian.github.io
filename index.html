@@ -1,334 +1,243 @@
-[17.12.2026 15:08] rubi: <!DOCTYPE html>
-
-<html lang=«en»>
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rubina Vardanian — Writer, Editor and Creative Thinker.">
+  <title>Rubina Vardanian — Portfolio</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #e9e7e1;
+      color: #252521;
+      font-family: Georgia, serif;
+    }
+    header {
+      padding: 22px 6%;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid #aaa;
+      font: 10px Arial, sans-serif;
+      letter-spacing: 2px;
+    }
+    main { max-width: 1100px; margin: 45px auto; padding: 0 20px; }
+    .top {
+      text-align: center;
+      font: 10px Arial, sans-serif;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+    }
+    .book {
+      background: #f8f7f2;
+      box-shadow: 0 12px 40px #0002;
+      position: relative;
+      overflow: hidden;
+    }
+    .spread { display: none; grid-template-columns: 1fr 1fr; min-height: 570px; }
+    .spread.active { display: grid; animation: turn .45s ease; }
+    @keyframes turn {
+      from { opacity: .45; transform: perspective(1000px) rotateY(-4deg); }
+      to { opacity: 1; transform: perspective(1000px) rotateY(0); }
+    }
+    .page { padding: 45px; position: relative; min-height: 570px; }
+    .page + .page { border-left: 1px solid #ddd; }
+    .number {
+      position: absolute;
+      bottom: 20px;
+      font: 10px Arial, sans-serif;
+      color: #777;
+    }
+    .eyebrow {
+      font: 10px Arial, sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    h1 { font-size: clamp(38px, 6vw, 72px); font-weight: normal; line-height: .95; margin: 80px 0 25px; }
+    h2 { font-size: 34px; font-weight: normal; line-height: 1.1; }
+    p { font-size: 16px; line-height: 1.7; }
+    .coverline { font-size: 12px; letter-spacing: 2px; }
+    .quote { font-size: 27px; line-height: 1.3; margin-top: 55px; }
+    .controls { display: flex; justify-content: center; align-items: center; gap: 25px; margin: 25px; }
+    button {
+      background: #252521;
+      color: white;
+      border: 0;
+      padding: 13px 22px;
+      cursor: pointer;
+      font: 10px Arial, sans-serif;
+      letter-spacing: 1px;
+    }
+    button:disabled { opacity: .3; cursor: default; }
+    button:focus-visible { outline: 2px solid #252521; outline-offset: 4px; }
+    #counter { font: 11px Arial, sans-serif; letter-spacing: 2px; white-space: nowrap; }
+    footer { text-align: center; padding: 35px; font: 10px Arial, sans-serif; letter-spacing: 2px; }
 
-<meta charset=«UTF-8»>
-
-<meta name=«viewport» content=«width=device-width, initial-scale=1»>
-
-<title>Rubina Vardanian — Portfolio</title>
-
-<style>
-
-*{box-sizing:border-box}
-
-body{margin:0;background:#e9e7e1;color:#252521;font-family:Georgia,serif}
-
-header{padding:22px 6%;display:flex;justify-content:space-between;border-bottom:1px solid #aaa;font:10px Arial;letter-spacing:2px}
-
-main{max-width:1100px;margin:45px auto;padding:0 20px}
-
-.top{text-align:center;font:10px Arial;letter-spacing:3px;margin-bottom:20px}
-
-.book{background:#f8f7f2;box-shadow:0 12px 40px #0002;position:relative;overflow:hidden}
-
-.spread{display:none;grid-template-columns:1fr 1fr;min-height:570px}
-
-.spread.active{display:grid;animation:turn .55s ease}
-
-@keyframes turn{from{opacity:.35;transform:perspective(1000px) rotateY(-5deg)}to{opacity:1;transform:perspective(1000px) rotateY(0)}}
-
-.page{padding:45px;position:relative;min-height:570px}
-
-.page+ .page{border-left:1px solid #ddd}
-
-.number{position:absolute;bottom:20px;font:10px Arial;color:#777}
-
-.eyebrow{font:10px Arial;letter-spacing:2px;text-transform:uppercase}
-
-h1{font-size:clamp(38px,6vw,72px);font-weight:normal;line-height:.95;margin:80px 0 25px}
-
-h2{font-size:34px;font-weight:normal;line-height:1.1}
-
-p{font-size:16px;line-height:1.7}
-
-.coverline{font-size:12px;letter-spacing:2px}
-
-.quote{font-size:27px;line-height:1.3;margin-top:55px}
-
-.controls{display:flex;justify-content:center;align-items:center;gap:25px;margin:25px}
-
-button{background:#252521;color:white;border:0;padding:13px 22px;cursor:pointer;font:10px Arial;letter-spacing:1px}
-
-button:disabled{opacity:.3;cursor:default}
-
-#counter{font:11px Arial;letter-spacing:2px}
-
-footer{text-align:center;padding:35px;font:10px Arial;letter-spacing:2px}
-
-@media(max-width:650px){
-
-main{margin:20px auto}
-
-.spread{grid-template-columns:1fr}
-
-.page{min-height:440px;padding:30px}
-
-.page+ .page{border-left:0;border-top:1px solid #ddd}
-
-h1{margin-top:60px}
-
-.controls{gap:12px}
-
-button{padding:12px 14px}
-
-}
-
-</style>
-
+    @media (max-width: 650px) {
+      header { font-size: 9px; letter-spacing: 1px; }
+      main { margin: 20px auto; }
+      .spread { grid-template-columns: 1fr; }
+      .page { min-height: 440px; padding: 30px; }
+      .page + .page { border-left: 0; border-top: 1px solid #ddd; }
+      h1 { margin-top: 60px; }
+      h2 { font-size: 29px; }
+      .controls { gap: 12px; margin: 20px 0; }
+      button { padding: 12px 14px; }
+    }
+  </style>
 </head>
-
 <body>
-
-<header><span>PERSONAL PORTFOLIO</span><span>ISSUE Nº 01 · 2026</span></header>
-
-<main>
-
-<div class=«top»>A COLLECTION OF WORDS & IDEAS</div>
-
-<div class=«book» id=«book»>
-
-<div class=«spread active»>
-
-<section class=«page»>
-
-<div class=«eyebrow»>Writer · Editor · Creative thinker</div>
-
-<h1>RUBINA<br>VARDANIAN</h1>
-
-<p class=«coverline»>WORDS. IDEAS. PERSPECTIVES.</p>
-
-<p>A personal space for writing, culture, beauty and creative research.</p>
-
-<div class=«number»>01</div>
-
-</section>
-
-<section class=«page»>
-
-<div class=«eyebrow»>01 — About</div>
-
-<h2>Curiosity is my starting point.</h2>
-
-<p>I am an aspiring writer and editor interested in pop culture, fashion, beauty and the stories behind brands.</p>
-
-<p>This portfolio brings together my writing, editorial exercises and creative ideas.</p>
-
-<div class=«quote»>“Every idea deserves a thoughtful point of view.”</div>
-
-<div class=«number»>02</div>
-
-</section>
-
-</div>
-
-<div class=«spread»>
-
-<section class=«page»>
-
-<div class=«eyebrow»>02 — Writing</div>
-
-<h2>Words that make you look twice.</h2>
-
-<p>Writing is a way to explore culture, people, trends and the ideas shaping the world around us.</p>
-
-<p>Selected writing projects and original articles will appear here.</p>
-
-<div class=«number»>03</div>
-
-</section>
-
-<section class=«page»>
-
-<div class=«eyebrow»>Selected topics</div>
-
-<h2>Culture, beyond the headlines.</h2>
-
-<p>01 — The reality TV era of the 2000s</p>
-
-<p>02 — How beauty brands build visual worlds</p>
-
-<p>03 — Pop culture and the art of reinvention</p>
-
-<p class=«coverline»>INDEPENDENT EDITORIAL PROJECTS</p>
-
-<div class=«number»>04</div>
-
-</section>
-
-</div>
-
-<div class=«spread»>
-
-<section class=«page»>
-
-<div class=«eyebrow»>03 — Editing</div>
-
-<h2>Clarity is an art.</h2>
-
-<p>Editing exercises focused on structure, tone, rhythm and making every sentence work harder.</p>
-
-<p>Before-and-after examples will be added here.</p>
-
-<div class=«number»>05</div>
-
-</section>
-
-<section class=«page»>
-
-<div class=«eyebrow»>My approach</div>
-[17.12.2026 15:08] rubi: <div class=«quote»>A good text doesn’t just say something. It knows exactly how to say it.</div>
-
-<p>Editorial thinking, attention to detail and a strong sense of voice.</p>
-
-<div class=«number»>06</div>
-
-</section>
-
-</div>
-
-<div class=«spread»>
-
-<section class=«page»>
-
-<div class=«eyebrow»>04 — Creative projects</div>
-
-<h2>Ideas in progress.</h2>
-
-<p>Creative concepts, visual research, brand storytelling and independent projects.</p>
-
-<p>This section is a space for experiments and new directions.</p>
-
-<div class=«number»>07</div>
-
-</section>
-
-<section class=«page»>
-
-<div class=«eyebrow»>A world of references</div>
-
-<h2>Fashion. Beauty. Identity.</h2>
-
-<p>Exploring how images, words and cultural references come together to create a distinctive point of view.</p>
-
-<div class=«number»>08</div>
-
-</section>
-
-</div>
-
-<div class=«spread»>
-
-<section class=«page»>
-
-<div class=«eyebrow»>05 — Contact</div>
-
-<h2>Let’s start a conversation.</h2>
-
-<p>Open to writing, editing and creative collaborations.</p>
-
-<p>Email: your-email@example.com</p>
-
-<p>Instagram: @yourusername</p>
-
-<div class=«number»>09</div>
-
-</section>
-
-<section class=«page»>
-
-<div class=«eyebrow»>Thank you for reading</div>
-
-<h1>THE END<br>IS A BEGINNING.</h1>
-
-<p>Rubina Vardanian</p>
-
-<div class=«number»>10</div>
-
-</section>
-
-</div>
-
-</div>
-
-<div class=«controls»>
-
-<button id=«prev» onclick=«change(-1)» disabled>← PREVIOUS</button>
-
-<span id=«counter»>01–02 / 10</span>
-
-<button id=«next» onclick=«change(1)»>NEXT →</button>
-
-</div>
-
-</main>
-
-<footer>RUBINA VARDANIAN · PORTFOLIO</footer>
-
-<script>
-
-let current=0;
-
-const spreads=document.querySelectorAll(‘.spread’);
-
-const prev=document.getElementById(‘prev’);
-
-const next=document.getElementById(‘next’);
-
-const counter=document.getElementById(‘counter’);
-
-function update(){
-
-spreads.forEach((spread,i)=>{
-
-spread.classList.toggle(‘active’,i===current);
-
-});
-
-prev.disabled=current===0;
-
-next.disabled=current===spreads.length-1;
-
-const first=current*2+1;
-
-const last=first+1;
-
-counter.textContent=
-
-String(first).padStart(2,’0’)+’–‘+
-
-String(last).padStart(2,’0’)+’ / 10’;
-
-}
-
-function change(direction){
-
-current=Math.max(0,Math.min(spreads.length-1,current+direction));
-
-update();
-
-}
-
-let touchStart=0;
-
-document.getElementById(‘book’).addEventListener(‘touchstart’,e=>{
-
-touchStart=e.changedTouches[0].screenX;
-
-},{passive:true});
-
-document.getElementById(‘book’).addEventListener(‘touchend’,e=>{
-
-const distance=e.changedTouches[0].screenX-touchStart;
-
-if(Math.abs(distance)>50) change(distance<0?1:-1);
-
-},{passive:true});
-
-</script>
-
+  <header>
+    <span>PERSONAL PORTFOLIO</span>
+    <span>ISSUE Nº 01 · 2026</span>
+  </header>
+
+  <main>
+    <div class="top">A COLLECTION OF WORDS &amp; IDEAS</div>
+
+    <div class="book" id="book">
+      <div class="spread active">
+        <section class="page">
+          <div class="eyebrow">Writer · Editor · Creative thinker</div>
+          <h1>RUBINA<br>VARDANIAN</h1>
+          <p class="coverline">WORDS. IDEAS. PERSPECTIVES.</p>
+          <p>A personal space for writing, culture, beauty and creative research.</p>
+          <div class="number">01</div>
+        </section>
+        <section class="page">
+          <div class="eyebrow">01 — About</div>
+          <h2>Curiosity is my starting point.</h2>
+          <p>I am an aspiring writer and editor interested in pop culture, fashion, beauty and the stories behind brands.</p>
+          <p>This portfolio brings together my writing, editorial exercises and creative ideas.</p>
+          <div class="quote">“Every idea deserves a thoughtful point of view.”</div>
+          <div class="number">02</div>
+        </section>
+      </div>
+
+      <div class="spread">
+        <section class="page">
+          <div class="eyebrow">02 — Writing</div>
+          <h2>Words that make you look twice.</h2>
+          <p>Writing is a way to explore culture, people, trends and the ideas shaping the world around us.</p>
+          <p>Selected writing projects and original articles will appear here.</p>
+          <div class="number">03</div>
+        </section>
+        <section class="page">
+          <div class="eyebrow">Selected topics</div>
+          <h2>Culture, beyond the headlines.</h2>
+          <p>01 — The reality TV era of the 2000s</p>
+          <p>02 — How beauty brands build visual worlds</p>
+          <p>03 — Pop culture and the art of reinvention</p>
+          <p class="coverline">INDEPENDENT EDITORIAL PROJECTS</p>
+          <div class="number">04</div>
+        </section>
+      </div>
+
+      <div class="spread">
+        <section class="page">
+          <div class="eyebrow">03 — Editing</div>
+          <h2>Clarity is an art.</h2>
+          <p>Editing exercises focused on structure, tone, rhythm and making every sentence work harder.</p>
+          <p>Before-and-after examples will be added here.</p>
+          <div class="number">05</div>
+        </section>
+        <section class="page">
+          <div class="eyebrow">My approach</div>
+          <div class="quote">A good text doesn’t just say something. It knows exactly how to say it.</div>
+          <p>Editorial thinking, attention to detail and a strong sense of voice.</p>
+          <div class="number">06</div>
+        </section>
+      </div>
+
+      <div class="spread">
+        <section class="page">
+          <div class="eyebrow">04 — Creative projects</div>
+          <h2>Ideas in progress.</h2>
+          <p>Creative concepts, visual research, brand storytelling and independent projects.</p>
+          <p>This section is a space for experiments and new directions.</p>
+          <div class="number">07</div>
+        </section>
+        <section class="page">
+          <div class="eyebrow">A world of references</div>
+          <h2>Fashion. Beauty. Identity.</h2>
+          <p>Exploring how images, words and cultural references come together to create a distinctive point of view.</p>
+          <div class="number">08</div>
+        </section>
+      </div>
+
+      <div class="spread">
+        <section class="page">
+          <div class="eyebrow">05 — Contact</div>
+          <h2>Let’s start a conversation.</h2>
+          <p>Open to writing, editing and creative collaborations.</p>
+          <p>Email: your-email@example.com</p>
+          <p>Instagram: @yourusername</p>
+          <div class="number">09</div>
+        </section>
+        <section class="page">
+          <div class="eyebrow">Thank you for reading</div>
+          <h1>THE END<br>IS A BEGINNING.</h1>
+          <p>Rubina Vardanian</p>
+          <div class="number">10</div>
+        </section>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="prev" type="button" disabled>← PREVIOUS</button>
+      <span id="counter" aria-live="polite">01–02 / 10</span>
+      <button id="next" type="button">NEXT →</button>
+    </div>
+  </main>
+
+  <footer>RUBINA VARDANIAN · PORTFOLIO</footer>
+
+  <script>
+    (() => {
+      let current = 0;
+      const spreads = document.querySelectorAll('.spread');
+      const prev = document.getElementById('prev');
+      const next = document.getElementById('next');
+      const counter = document.getElementById('counter');
+      const book = document.getElementById('book');
+
+      function update() {
+        spreads.forEach((spread, index) => {
+          spread.classList.toggle('active', index === current);
+        });
+        prev.disabled = current === 0;
+        next.disabled = current === spreads.length - 1;
+
+        const first = current * 2 + 1;
+        const last = first + 1;
+        counter.textContent =
+          String(first).padStart(2, '0') + '–' +
+          String(last).padStart(2, '0') + ' / ' +
+          String(spreads.length * 2).padStart(2, '0');
+      }
+
+      function change(direction) {
+        current = Math.max(0, Math.min(spreads.length - 1, current + direction));
+        update();
+      }
+
+      prev.addEventListener('click', () => change(-1));
+      next.addEventListener('click', () => change(1));
+
+      let touchStart = null;
+      book.addEventListener('touchstart', (event) => {
+        touchStart = event.changedTouches[0].screenX;
+      }, { passive: true });
+      book.addEventListener('touchend', (event) => {
+        if (touchStart === null) return;
+        const distance = event.changedTouches[0].screenX - touchStart;
+        if (Math.abs(distance) > 50) change(distance < 0 ? 1 : -1);
+        touchStart = null;
+      }, { passive: true });
+
+      update();
+    })();
+  </script>
 </body>
-
 </html>
